@@ -1,0 +1,3 @@
+smallrye.jwt:
+  sign.key.location: classpath:private.key
+  encrypt.key.location: classpath:public.key
