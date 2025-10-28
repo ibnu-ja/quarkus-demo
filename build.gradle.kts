@@ -19,6 +19,9 @@ dependencies {
     implementation("io.quarkus:quarkus-config-yaml")
     implementation("io.quarkus:quarkus-smallrye-jwt-build")
     implementation("io.quarkus:quarkus-smallrye-jwt")
+    implementation("io.quarkus:quarkus-spring-data-jpa")
+    implementation("io.quarkus:quarkus-jdbc-postgresql")
+    implementation("io.quarkus:quarkus-rest-jackson")
     testImplementation("io.quarkus:quarkus-junit5")
     testImplementation("io.rest-assured:rest-assured")
     compileOnly("org.projectlombok:lombok:1.18.42")
@@ -42,4 +45,15 @@ tasks.withType<Test> {
 tasks.withType<JavaCompile> {
     options.encoding = "UTF-8"
     options.compilerArgs.add("-parameters")
+}
+
+tasks.register<JavaExec>("generateToken") {
+    // Sets the classpath to include test dependencies
+    classpath = sourceSets.test.get().runtimeClasspath
+
+    // Sets the main class to run
+    mainClass.set("org.acme.security.jwt.GenerateToken")
+
+    // Passes the system property to the Java process
+    systemProperty("smallrye.jwt.sign.key.location", "private.key")
 }
