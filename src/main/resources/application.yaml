@@ -1,3 +1,14 @@
 smallrye.jwt:
   sign.key.location: classpath:private.key
   encrypt.key.location: classpath:public.key
+quarkus:
+  native.resources.includes: classpath:public.key
+  datasource:
+    jdbc:
+      url: ${QUARKUS_DATASOURCE_JDBC_URL:-}
+    username: ${QUARKUS_DATASOURCE_USERNAME:-}
+    password: ${QUARKUS_DATASOURCE_PASSWORD:-}
+  hibernate-orm:
+    schema-management:
+      strategy: drop-and-create
+
